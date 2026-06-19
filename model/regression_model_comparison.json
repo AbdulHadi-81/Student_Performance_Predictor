@@ -1,0 +1,31 @@
+{
+    "comparison_metric": "mae",
+    "best_model": "decision_tree_regressor",
+    "results": {
+        "linear_regression": {
+            "accuracy_score": 0.31645569620253167,
+            "mae": 1.3831383839435367,
+            "mse": 4.65307101286461,
+            "r2_score": 0.7730767965548087
+        },
+        "decision_tree_regressor": {
+            "accuracy_score": 0.4050632911392405,
+            "mae": 1.1817108700020091,
+            "mse": 3.88879415696925,
+            "r2_score": 0.8103494175784931
+        }
+    },
+    "features": [
+        "studytime",
+        "failures",
+        "absences",
+        "G1",
+        "G2",
+        "Medu",
+        "Fedu",
+        "goout",
+        "health",
+        "Dalc",
+        "Walc"
+    ]
+}

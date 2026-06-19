@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <main class="dashboard-shell">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Dataset Insights</p>
+        <h1>Student Performance Dashboard</h1>
+        <p class="subtitle">
+          Summary metrics and visual analysis from the student performance dataset.
+        </p>
+      </div>
+      <a class="secondary-action" href="/">Prediction Form</a>
+    </header>
+
+    <section class="insight-grid" aria-label="Dataset insights">
+      <article class="insight-card">
+        <span>Total Records</span>
+        <strong>{{ dashboard.total_records }}</strong>
+      </article>
+      <article class="insight-card">
+        <span>Average Marks</span>
+        <strong>{{ dashboard.average_marks }}</strong>
+      </article>
+      <article class="insight-card">
+        <span>Average Attendance</span>
+        <strong>{{ dashboard.average_attendance }}%</strong>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="chart-panel">
+        <h2>Attendance Distribution</h2>
+        <canvas id="attendanceChart"></canvas>
+      </article>
+
+      <article class="chart-panel">
+        <h2>Marks Distribution</h2>
+        <canvas id="marksChart"></canvas>
+      </article>
+
+      <article class="chart-panel">
+        <h2>Performance Categories</h2>
+        <canvas id="categoryChart"></canvas>
+      </article>
+
+      <article class="chart-panel wide-panel">
+        <h2>Feature Correlation Heatmap</h2>
+        <img
+          class="heatmap-image"
+          src="{{ url_for('static', filename='visualizations/correlation_heatmap.png') }}"
+          alt="Feature correlation heatmap"
+        >
+      </article>
+    </section>
+  </main>
+
+  <script>
+    window.dashboardData = {{ dashboard | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+
+</html>

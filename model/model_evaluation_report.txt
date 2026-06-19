@@ -1,0 +1,11 @@
+Student Performance Model Evaluation
+====================================
+
+Model                          Accuracy        MAE        MSE   R2 Score
+------------------------------------------------------------------------
+Linear Regression                0.3165     1.3831     4.6531     0.7731
+Decision Tree Regressor          0.4051     1.1817     3.8888     0.8103
+
+Best Performing Model
+---------------------
+Decision Tree Regressor
